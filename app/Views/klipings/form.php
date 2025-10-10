@@ -189,12 +189,13 @@
             </div>
 
             <div class="card-footer text-right">
-              <button type="submit" class="btn btn-primary px-4">
-                <i class="fas fa-save mr-1"></i> <?= $isEdit ? 'Update' : 'Generate' ?>
-              </button>
               <a href="<?= site_url('klipings') ?>" class="btn btn-secondary px-4">
                 <i class="fas fa-arrow-left mr-1"></i> Batal
               </a>
+              <button type="submit" class="btn <?= $isEdit ? 'btn-warning' : 'btn-primary' ?> px-4">
+                  <i class="fas fa-save mr-1"></i> <?= $isEdit ? 'Update' : 'Generate' ?>
+              </button>
+            </div>
             </div>
           </form>
         </div>
