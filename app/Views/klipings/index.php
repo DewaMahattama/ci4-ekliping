@@ -65,7 +65,7 @@
       </div>
     </form>
 
-    <!-- Tombol Aksi Bulk -->
+    <!-- Bulk Action -->
     <div class="mb-3">
       <button id="btnDeleteSelected" type="button" class="btn btn-danger btn-sm d-none">
         <i class="fas fa-trash"></i> Hapus
@@ -81,7 +81,7 @@
       </button>
     </div>
 
-    <!-- Tabel Data -->
+    <!-- Tabel -->
     <?php
     if (!function_exists('formatTitlecase')) {
         function formatTitlecase($text) {
@@ -155,7 +155,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const actionField = document.getElementById("bulkActionField");
   const checkboxes = () => document.querySelectorAll(".rowCheckbox");
 
-  // Update tombol bulk
   function updateButtons() {
     const checkedCount = document.querySelectorAll(".rowCheckbox:checked").length;
     const totalCount = checkboxes().length;
@@ -172,20 +171,17 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // Select all
   selectAll.addEventListener("change", function () {
     checkboxes().forEach(cb => cb.checked = selectAll.checked);
     updateButtons();
   });
 
-  // Delegasi event checkboxes agar tetap jalan setelah filter
   tbody.addEventListener("change", function(e) {
     if (e.target.classList.contains("rowCheckbox")) {
       updateButtons();
     }
   });
 
-  // Filter AJAX
   function fetchData() {
     let params = new URLSearchParams(new FormData(formFilter)).toString();
     fetch("<?= site_url('klipings/filter') ?>?" + params)
@@ -205,7 +201,6 @@ document.addEventListener("DOMContentLoaded", function () {
     this.delay = setTimeout(fetchData, 600);
   });
 
-  // Bulk actions
   function confirmBulk(action, text, isDownload = false) {
     Swal.fire({
       title: 'Konfirmasi',
@@ -239,7 +234,6 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("btnDeleteAll").addEventListener("click", () => confirmBulk('deleteAll', 'Semua data akan dihapus, lanjutkan?'));
   document.getElementById("btnDownloadAll").addEventListener("click", () => confirmBulk('downloadAll', 'Download semua data?', true));
 
-  // Delegasi untuk delete single
   tbody.addEventListener("click", function(e) {
     if (e.target.closest(".btn-delete-single")) {
       let id = e.target.closest(".btn-delete-single").getAttribute("data-id");
@@ -267,13 +261,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-// Delegasi untuk tombol download per item
 tbody.addEventListener("click", function(e) {
   const btn = e.target.closest(".btn-download-single");
   if (btn) {
     const id = btn.getAttribute("data-id");
 
-    // Panggil konfirmasi dengan gaya yang sama seperti confirmBulk
     Swal.fire({
       title: 'Konfirmasi',
       text: 'Ingin mengunduh file JPG ini?',
@@ -290,7 +282,6 @@ tbody.addEventListener("click", function(e) {
           timer: 1500,
           showConfirmButton: false
         }).then(() => {
-          // Redirect ke controller download
           window.location.href = "<?= site_url('klipings/downloadJpg/') ?>" + id;
         });
       }
@@ -298,7 +289,6 @@ tbody.addEventListener("click", function(e) {
   }
 });
 
-  // Flash message
   <?php if (session()->getFlashdata('success')): ?>
     Swal.fire('Sukses', '<?= session()->getFlashdata('success') ?>', 'success');
   <?php endif; ?>

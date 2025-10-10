@@ -152,7 +152,6 @@
             <?php endif; ?>
 
             <?php
-                // Pecah isi berdasarkan newline agar tiap paragraf rapi
                 $paragraphs = preg_split('/\r\n|\r|\n/', trim($kliping->isi));
                 foreach ($paragraphs as $para):
                     if (trim($para) !== ''):

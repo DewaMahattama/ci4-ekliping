@@ -66,7 +66,7 @@
       </div>
     </div>
 
-  </div> <!-- /.row -->
+  </div> 
 
   <!-- Row Chart -->
   <div class="row mt-4">
@@ -94,9 +94,7 @@
         </div>
       </div>
     </div>
-
   </div>
-
 
   <!-- Info tambahan -->
   <div class="row mt-4">
@@ -136,13 +134,12 @@
         </div>
     </div>
 
-</div> <!-- /.container-fluid -->
+</div>
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-  // Pie Chart
   const ctxPie = document.getElementById('sentimenChart').getContext('2d');
   new Chart(ctxPie, {
     type: 'pie',
@@ -166,7 +163,6 @@
     }
   });
 
-  // Line Chart (Tren Bulanan)
   const ctxLine = document.getElementById('trenChart').getContext('2d');
   new Chart(ctxLine, {
     type: 'line',

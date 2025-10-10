@@ -128,11 +128,9 @@
                   <?= session('errors.gambar') ?: 'Silakan unggah minimal 1 gambar.' ?>
                 </div>
 
-                <!-- Container preview gambar baru -->
                 <div id="preview-container" class="row mt-3"></div>
               </div>
 
-                <!-- Tombol Hapus Semua Gambar (disembunyikan sampai ada gambar) -->
                 <div class="form-group">
                   <button type="button" id="hapus-semua" class="btn btn-danger" style="display: none;">
                     <i class="fas fa-trash-alt mr-1"></i> Hapus Semua
@@ -243,16 +241,12 @@ document.getElementById('hapus-semua').addEventListener('click', function() {
     cancelButtonText: 'Batal'
   }).then((result) => {
     if (result.isConfirmed) {
-      // Kosongkan array selectedFiles
       selectedFiles = [];
       
-      // Render ulang preview (kosongkan semua gambar yang ada)
       renderAllPreviews();
       
-      // Mengupdate input file
       updateInputFiles();
       
-      // Tampilkan konfirmasi sukses
       Swal.fire(
         'Berhasil!',
         'Semua gambar telah dihapus.',
@@ -262,16 +256,14 @@ document.getElementById('hapus-semua').addEventListener('click', function() {
   });
 });
 
-// Render preview gambar baru saja
 function renderAllPreviews() {
   const container = document.getElementById('preview-container');
-  container.innerHTML = ''; // Kosongkan container
+  container.innerHTML = ''; 
 
-  // Menyembunyikan tombol Hapus Semua jika tidak ada gambar
   if (selectedFiles.length === 0) {
     document.getElementById('hapus-semua').style.display = 'none';
   } else {
-    document.getElementById('hapus-semua').style.display = 'inline-block'; // Tampilkan tombol Hapus Semua
+    document.getElementById('hapus-semua').style.display = 'inline-block'; 
   }
 
   selectedFiles.forEach((file, index) => {
@@ -308,7 +300,6 @@ function renderAllPreviews() {
     removeBtn.style.color = 'white';
     removeBtn.innerHTML = '<i class="fas fa-times"></i>';
 
-    // SweetAlert saat klik tombol X
     removeBtn.onclick = () => {
       Swal.fire({
         title: 'Apakah Anda yakin?',
@@ -321,9 +312,9 @@ function renderAllPreviews() {
         cancelButtonText: 'Batal'
       }).then((result) => {
         if (result.isConfirmed) {
-          selectedFiles.splice(index, 1); // Hapus gambar dari array
-          updateInputFiles();  // Update file input dengan gambar yang tersisa
-          renderAllPreviews(); // Render ulang gambar setelah penghapusan
+          selectedFiles.splice(index, 1); 
+          updateInputFiles();  
+          renderAllPreviews(); 
           
           Swal.fire(
             'Berhasil!',
@@ -346,7 +337,6 @@ function renderAllPreviews() {
   });
 }
 
-// Preview gambar baru saat upload
 function previewImages(event) {
   const files = Array.from(event.target.files);
   selectedFiles = selectedFiles.concat(files);
@@ -354,7 +344,6 @@ function previewImages(event) {
   updateInputFiles();
 }
 
-// Drag and Drop handlers
 let draggedIndex = null;
 
 function handleDragStart(e) {
@@ -370,7 +359,6 @@ function handleDrop(e) {
 
   const targetIndex = Number(e.currentTarget.dataset.index);
 
-  // Tukar posisi di selectedFiles
   const draggedFile = selectedFiles[draggedIndex];
   selectedFiles.splice(draggedIndex, 1);
   selectedFiles.splice(targetIndex, 0, draggedFile);
@@ -379,35 +367,28 @@ function handleDrop(e) {
   renderAllPreviews();
 }
 
-// Update input file (gambar baru)
 function updateInputFiles() {
   const dataTransfer = new DataTransfer();
   selectedFiles.forEach(file => dataTransfer.items.add(file));
   document.getElementById('gambar').files = dataTransfer.files;
 }
 
-// ==============================
-// Tampilkan/sembunyikan field otomatis
-// ==============================
 $(function() {
   function toggleFields() {
     const mediaType = $('#media_type').val();
     const isEdit = <?= $isEdit ? 'true' : 'false' ?>;
 
     if (mediaType === 'online') {
-      // Semua field teks wajib, kecuali input file
       $('#judul_field, #isi_field, #link_field').show()
         .find('input, textarea, select').attr('required', true);
 
       $('#gambar_field').show()
-        .find('input[type="file"]').prop('required', !isEdit); // wajib hanya kalau bukan edit
+        .find('input[type="file"]').prop('required', !isEdit); 
     } 
     else if (mediaType === 'offline') {
-      // Sembunyikan isi & link dan hapus required-nya
       $('#isi_field, #link_field').hide()
         .find('input, textarea, select').removeAttr('required');
 
-      // Tampilkan judul wajib, gambar wajib hanya kalau bukan edit
       $('#judul_field').show()
         .find('input, textarea, select').attr('required', true);
 
@@ -415,7 +396,6 @@ $(function() {
         .find('input[type="file"]').prop('required', !isEdit);
     } 
     else {
-      // Default tampil semua, teks wajib, input file wajib hanya kalau bukan edit
       $('#judul_field, #isi_field, #link_field').show()
         .find('input, textarea, select').attr('required', true);
 
@@ -425,7 +405,7 @@ $(function() {
   }
 
   $('#media_type').on('change', toggleFields);
-  toggleFields(); // jalankan pas page load
+  toggleFields(); 
 });
 </script>
 <?= $this->endSection() ?>

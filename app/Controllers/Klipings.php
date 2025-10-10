@@ -139,7 +139,6 @@ class Klipings extends BaseController
 
         $kliping = (object)$this->klipingModel->find($id);
 
-        // Image base64
         $base64Images = [];
         if (!empty($kliping->gambar_path)) {
             $paths = explode(',', $kliping->gambar_path);
@@ -221,7 +220,6 @@ class Klipings extends BaseController
             ])->setStatusCode(404);
         }
 
-        // Download file JPG, beri nama dengan ekstensi .jpg
         return $this->response->download($filePath, null)->setFileName('kliping_' . $id . '.jpg');
     }
 
@@ -416,8 +414,7 @@ class Klipings extends BaseController
 
         $dompdf->loadHtml($html);
 
-        // Tambahkan custom paper size di sini
-        $customPaperSize = [0, 0, 956.16, 1575]; // Ukuran dalam point
+        $customPaperSize = [0, 0, 956.16, 1575]; 
         $dompdf->setPaper($customPaperSize);
 
         $dompdf->render();
@@ -446,7 +443,6 @@ class Klipings extends BaseController
             $imagick->setResolution(300, 300);
             $imagick->readImage($fullPdfPath);
 
-            // Ambil halaman pertama saja
             $imagick->setIteratorIndex(0);
             $page = $imagick->flattenImages();
 
@@ -461,7 +457,6 @@ class Klipings extends BaseController
             $imagick->clear();
             $imagick->destroy();
 
-            // Kembalikan path relatif saja
             return $outputFolder . '/' . $jpgFileName;
         } catch (\Exception $e) {
             throw new \Exception("Gagal convert PDF ke JPG: " . $e->getMessage());
