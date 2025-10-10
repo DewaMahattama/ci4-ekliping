@@ -278,7 +278,6 @@ function renderAllPreviews() {
     card.style.overflow = 'hidden';
 
     const label = document.createElement('div');
-    label.innerText = `Gambar ${index + 1}`;
     label.className = 'text-center bg-light py-0.5 small font-weight-bold border-bottom';
 
     const img = document.createElement('img');
