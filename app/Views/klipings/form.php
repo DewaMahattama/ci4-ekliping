@@ -132,6 +132,13 @@
                 <div id="preview-container" class="row mt-3"></div>
               </div>
 
+                <!-- Tombol Hapus Semua Gambar (disembunyikan sampai ada gambar) -->
+                <div class="form-group">
+                  <button type="button" id="hapus-semua" class="btn btn-danger" style="display: none;">
+                    <i class="fas fa-trash-alt mr-1"></i> Hapus Semua
+                  </button>
+                </div>
+
               <!-- Judul -->
               <div id="judul_field" class="form-group">
                 <label for="judul"><i class="fas fa-heading mr-1"></i> Judul Berita</label>
@@ -223,10 +230,48 @@
 
 let selectedFiles = [];
 
+document.getElementById('hapus-semua').addEventListener('click', function() {
+  Swal.fire({
+    title: 'Apakah Anda yakin?',
+    text: 'Semua gambar yang di-upload akan dihapus!',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#d33',
+    cancelButtonColor: '#3085d6',
+    confirmButtonText: 'Hapus Semua',
+    cancelButtonText: 'Batal'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      // Kosongkan array selectedFiles
+      selectedFiles = [];
+      
+      // Render ulang preview (kosongkan semua gambar yang ada)
+      renderAllPreviews();
+      
+      // Mengupdate input file
+      updateInputFiles();
+      
+      // Tampilkan konfirmasi sukses
+      Swal.fire(
+        'Berhasil!',
+        'Semua gambar telah dihapus.',
+        'success'
+      );
+    }
+  });
+});
+
 // Render preview gambar baru saja
 function renderAllPreviews() {
   const container = document.getElementById('preview-container');
-  container.innerHTML = '';
+  container.innerHTML = ''; // Kosongkan container
+
+  // Menyembunyikan tombol Hapus Semua jika tidak ada gambar
+  if (selectedFiles.length === 0) {
+    document.getElementById('hapus-semua').style.display = 'none';
+  } else {
+    document.getElementById('hapus-semua').style.display = 'inline-block'; // Tampilkan tombol Hapus Semua
+  }
 
   selectedFiles.forEach((file, index) => {
     const col = document.createElement('div');
@@ -262,10 +307,30 @@ function renderAllPreviews() {
     removeBtn.style.color = 'white';
     removeBtn.innerHTML = '<i class="fas fa-times"></i>';
 
+    // SweetAlert saat klik tombol X
     removeBtn.onclick = () => {
-      selectedFiles.splice(index, 1);
-      updateInputFiles();
-      renderAllPreviews();
+      Swal.fire({
+        title: 'Apakah Anda yakin?',
+        text: 'Gambar ini akan dihapus!',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Hapus',
+        cancelButtonText: 'Batal'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          selectedFiles.splice(index, 1); // Hapus gambar dari array
+          updateInputFiles();  // Update file input dengan gambar yang tersisa
+          renderAllPreviews(); // Render ulang gambar setelah penghapusan
+          
+          Swal.fire(
+            'Berhasil!',
+            'Gambar telah dihapus.',
+            'success'
+          );
+        }
+      });
     };
 
     card.appendChild(label);
