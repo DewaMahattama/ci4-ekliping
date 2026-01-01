@@ -408,4 +408,3 @@ $(function() {
 });
 </script>
 <?= $this->endSection() ?>
-
