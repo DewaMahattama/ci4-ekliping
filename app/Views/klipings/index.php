@@ -58,7 +58,7 @@
         </div>
 
         <div class="col-md-1 d-flex gap-2">
-          <a href="<?= site_url('klipings') ?>" class="btn-sm btn-secondary ms-auto" style="margin-left:auto;" title="Reset Filter">
+          <a href="<?= site_url('klipings') ?>" class="btn btn-secondary ms-auto" style="margin-left:auto;" title="Reset Filter">
             <i class="fas fa-undo"></i> Reset
           </a>
         </div>
