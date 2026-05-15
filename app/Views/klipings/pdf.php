@@ -94,8 +94,15 @@
 <body>
     <!-- Header -->
     <div class="header">
+        <?php
+        $path = FCPATH . 'images/lambang.png';
+        $type = pathinfo($path, PATHINFO_EXTENSION);
+        $data = file_get_contents($path);
+        $base64 = 'data:image/' . $type . ';base64,' . base64_encode($data);
+        ?>
+        <img src="<?= $base64 ?>" alt="Logo Kabupaten Buleleng" style="width:100px;">
         <div class="judul-header">
-            KLIPING BERITA MEDIA CETAK & ONLINE
+            KLIPING BERITA MEDIA CETAK-ONLINE KABUPATEN BULELENG
         </div>
     </div>
 
@@ -165,6 +172,9 @@
             <?php endif; ?>
         <?php endif; ?>
     </div>
-
+    <div class="footer">
+        <p>Bidang Pengelolaan dan Layanan Informasi Publik<br>
+        DINAS KOMUNIKASI, INFORMATIKA, PERSANDIAN DAN STATISTIK KABUPATEN BULELENG</p>
+    </div>
 </body>
 </html>
